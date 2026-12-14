@@ -14,6 +14,11 @@
 import { runBot } from "./vendor/makefun-bot.ts";
 import { DEFAULT_PARAMS, createStrategy, validateParams } from "./strategy.ts";
 
+// Guard: parameters must exist before they can be validated at all.
+if (!DEFAULT_PARAMS || typeof DEFAULT_PARAMS !== "object") {
+  console.error("pumpfun-dec14-rider: DEFAULT_PARAMS missing");
+  process.exit(1);
+}
 const problems = validateParams(DEFAULT_PARAMS);
 if (problems.length > 0) {
   for (const problem of problems) {
